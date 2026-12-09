@@ -99,9 +99,6 @@ function uciCommitConfig() {
         .tc-device-select { display: flex; gap: 8px; flex: 1; }
         .tc-device-select select { flex: 1; }
         .tc-device-select input { flex: 2; }
-        #version-tip { background: #e7f3ff; padding: 10px; border: 1px solid #b3d8ff; border-radius: 4px; margin-bottom: 10px; font-size: 15px; }
-        #version-tip strong { color: #0066cc; font-size: 16px; }
-        #version-tip small { color: #333; font-size: 14px; }
         .traffic-settings { margin-top: 15px; border-top: 1px solid #ddd; padding-top: 15px; }
         .traffic-settings label { margin-right: 8px; }
         .traffic-settings input[type="number"] { width: 70px; margin-right: 15px; }
@@ -625,14 +622,6 @@ return view.extend({
         var devices = getDeviceList();
 
         var container = E('div', { class: 'tc-container' });
-
-        container.appendChild(E('div', { id: 'version-tip' }, [
-            E('strong', {}, '上网时间控制 - 修复版 ' + VERSION),
-            E('br'),
-            E('small', {}, 'immortalwrt 25.12 适配专用版本'),
-            E('br'),
-            E('small', {}, '功能：在原有功能的基础上，添加多时段控制模式、流量感知计时增强计时（需安装并启用 bandix 插件，此功能才能生效）')
-        ]));
 
         var statusDiv = E('div', { class: 'tc-status' }, _('检查服务状态...'));
         container.appendChild(statusDiv);
